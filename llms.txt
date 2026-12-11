@@ -26,10 +26,10 @@
 
 ## Enlaces
 
-- [Sitio web](https://fixcellgt.vercel.app/)
+- [Sitio web](https://fixcellgt.com/)
 - [Tienda en línea](https://tienda.fixcellgt.com)
 - [Rastrear una orden de reparación](https://fixcellgt-sigma.vercel.app/rastreo/fixcellgt)
-- [Política de privacidad](https://fixcellgt.vercel.app/privacidad.html)
+- [Política de privacidad](https://fixcellgt.com/privacidad.html)
 - [Facebook](https://facebook.com/fixcellgt)
 - [Instagram](https://instagram.com/fixcellgt)
 - [TikTok](https://tiktok.com/@fixcellgt)
