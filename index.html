@@ -712,6 +712,7 @@
     const device = document.getElementById('device').value;
     const problem = document.getElementById('problem').value;
     const message = encodeURIComponent(`Hola, soy ${name}. Tengo un problema con mi ${device}: ${problem}`);
+    if (typeof gtag === 'function') gtag('event', 'click_whatsapp', { whatsapp_boton: 'Formulario de contacto', whatsapp_seccion: 'formulario' });
     window.open(`https://wa.me/50254213113?text=${message}`, '_blank');
   }
 
@@ -773,6 +774,24 @@
       root.classList.remove('js-anim');
     }
   })();
+</script>
+<script>
+/* Medicion de clics a WhatsApp (Google Analytics 4): evento click_whatsapp.
+   Cuenta cada clic en un enlace wa.me y guarda que boton y en que seccion fue.
+   No envia el texto del mensaje ni datos personales. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    var zona = a.closest('section, header, footer, nav');
+    var seccion = a.classList.contains('wa-fab') ? 'boton_flotante'
+      : zona ? (zona.id || zona.getAttribute('aria-label') || zona.tagName.toLowerCase())
+      : 'pagina';
+    var boton = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60)
+      || a.getAttribute('aria-label') || 'enlace';
+    gtag('event', 'click_whatsapp', { whatsapp_boton: boton, whatsapp_seccion: seccion });
+  }, true);
+})();
 </script>
 </body>
 </html>
